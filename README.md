@@ -20,7 +20,7 @@ without pulling in a simulator.
 | --- | --- |
 | `RammsControlTypes.h` | `FRammsControlAxis`, `FRammsControlSurface`, `ERammsControlKind / Units / Source` — one control, and everything a generic panel needs to render or drive it |
 | `RammsControlSurfaceProvider.h` | `IRammsControlSurfaceProvider` — "here is what I offer", plus a version that changes when the answer does |
-| `RammsControlSink.h` | `IRammsControlSink` — "drive this control", with source arbitration |
+| `RammsControlSink.h` | `IRammsControlSink` — "drive this control", with source arbitration; and, C++ only, `TriggerActionAtControls` / `TriggerAtControls`: an action pressed at the robot's own controls (see below) |
 | `RammsControlIds.h` | the shared Id vocabulary (`drive.forward`, `linkage.<name>.height`, …), so nobody spells them as literals |
 | `RammsControlInputMap.h` | `URammsControlInputMap` — Enhanced Input actions bound to control Ids |
 | `RammsControlSurfaceRegistry.h` | a world subsystem robots register with, so panels and input components find every controllable robot without naming one |
@@ -57,3 +57,22 @@ A robot exposes controls by implementing the provider and sink (in RAMMS,
 `URammsRobotControlSurfaceComponent` does this and gathers per-component
 contributors). Anything that drives a robot — a panel, a keyboard, an autonomy
 client — talks to the sink by Id and never names a controller class.
+
+### Who is at the controls
+
+Every reflected call names its own source (`ERammsControlSource`): a Blueprint
+node, a Remote Control request or a remote tool can say `Gamepad` as easily as a
+gamepad can. A sink that must know a person is at the robot's own controls (in
+RAMMS: only a person may undo the stop a person set) therefore does not take the
+source's word for it. The robot's own controls in this process use the C++-only
+entry instead:
+
+```cpp
+// A key, a gamepad button (an input component), a panel's button (a HUD):
+IRammsControlSink::TriggerAtControls(Sink, Id, ERammsControlSource::Keyboard);
+```
+
+`TriggerAtControls` calls `TriggerActionAtControls` on a sink implemented in
+C++ and falls back to `TriggerAction` for one implemented only in Blueprint;
+`TriggerActionAtControls` forwards to `TriggerAction` unless the sink overrides
+it. Neither is reflected, so nothing outside the process reaches them.

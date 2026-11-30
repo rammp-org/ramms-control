@@ -63,4 +63,23 @@ public:
 	 *  not implement it. */
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category = "Ramms|Control")
 	bool GetAxisText(FName Id, FText& OutText) const;
+
+	// --- C++ only: the robot's own controls ------------------------------------
+
+	/**
+	 * TriggerAction, pressed at the robot's own controls by Device: a key or a
+	 * gamepad button of this process's input, a button of a panel drawn in this
+	 * process. Not reflected, so a Blueprint, Remote Control, Python or a
+	 * remote tool cannot reach it: the reflected functions above take whatever
+	 * source their caller names, and a sink that must know a person is at the
+	 * controls (to let only a person undo the stop a person set) asks this
+	 * entry instead. The default forwards to TriggerAction; a sink with
+	 * nothing to tell apart need not override it.
+	 */
+	virtual bool TriggerActionAtControls(FName Id, ERammsControlSource Device);
+
+	/** Trigger Id on Sink from the robot's own controls: TriggerActionAtControls
+	 *  where Sink implements this interface in C++, TriggerAction where only a
+	 *  Blueprint does. False for a null Sink or one that is no control sink. */
+	static bool TriggerAtControls(UObject* Sink, FName Id, ERammsControlSource Device);
 };
