@@ -38,12 +38,12 @@ namespace RammsControlIds
 		{
 			return FName(TEXT("drive.forward"));
 		}
-		/** Continuous, normalized -1..1. Left positive (yaw rate). */
+		/** Continuous, normalized -1..1. Right positive: a positive yaw rate turns the robot to its right. */
 		inline FName Turn()
 		{
 			return FName(TEXT("drive.turn"));
 		}
-		/** Continuous, normalized -1..1. Left positive. Holonomic bases only. */
+		/** Continuous, normalized -1..1. Right positive (towards the robot's +Y). Holonomic bases only. */
 		inline FName Strafe()
 		{
 			return FName(TEXT("drive.strafe"));

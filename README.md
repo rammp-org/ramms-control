@@ -4,7 +4,7 @@ The control-surface model the rest of RAMMS speaks: how a robot **describes**
 the controls it offers, and how any input source **drives** them.
 
 ```
-RammsControl  <-  RammsCore (robot base, contributors)  <-  ramms-controllers
+RammsControl  <-  RammsCore (robot base, controllers, contributors)
               <-  RammsUI (panels, joysticks)           <-  RammsAccess
               <-  RammsMujocoSupport
 ```
