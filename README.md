@@ -5,7 +5,8 @@ the controls it offers, and how any input source **drives** them.
 
 ```
 RammsControl  <-  RammsCore (robot base, controllers, contributors)
-              <-  RammsUI (panels, joysticks)           <-  RammsAccess
+              <-  RammsUI (panels, joysticks)
+              <-  RammsAccess (alternative-access input; also uses RammsCore)
               <-  RammsMujocoSupport
 ```
 
